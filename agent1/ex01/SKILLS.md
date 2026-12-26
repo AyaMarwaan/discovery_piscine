@@ -58,3 +58,6 @@ PROFILE: [one sentence]
 STRENGTHS: [one sentence]
 WATCH OUT: [one gap or missing information]
 Never add anything outside these three fields.
+
+
+I chose Format A because its fixed three-field structure is predictable enough for ATS software to parse programmatically, while remaining concise and easy for recruiters to scan — unlike the bullet list, which expanded into 11 unrequested items, or the one-line verdict, which compressed away structured detail.
