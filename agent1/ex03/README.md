@@ -57,6 +57,10 @@ Unlike the static `USER_PROMPT` in `article.py` (which processed a single fixed 
 
 ## Format Robustness
 
-- **Which candidate broke my format and what happened:** Candidate 3 (`unknown`) contained no name, role, experience, or skills. Without explicit instructions for missing data, an AI model tends to either invent placeholder details or drop required fields.
-- **How I handled the incomplete profile:** I updated `SYSTEM_PROMPT_LABELED` to explicitly instruct the model to output `"Not provided"` for missing fields, `"- Not provided"` under `SKILLS`, and explain in `VERDICT` that the profile lacks sufficient information to evaluate.
-- **How I adapted my system prompt for the prose version:** In `SYSTEM_PROMPT_PROSE`, I removed all field labels (`NAME`, `SKILLS`, `VERDICT`) and bullet points to comply with the legal requirement, instructing the model to present the exact same information in 2 to 3 plain-text sentences while still handling missing data gracefully.
+### The manager's legal update
+The manager's legal update requires that candidate summaries contain **no labeled fields** (no `NAME:`, `SKILLS:`, `VERDICT:`, etc.) and no bullet points — only plain prose. This is a data-protection/compliance requirement: labeled fields and structured keys can be read as automated profiling output, so the same information must be delivered in natural-language sentences instead. I adapted `SYSTEM_PROMPT_PROSE` by removing all field labels and bullets and instructing the model to cover the same three points (name/role, up to three skills, one-sentence verdict) in 2–3 plain sentences, while still handling missing data gracefully.
+
+### The actual formatting issue observed with Candidate 3
+Candidate 3 (`unknown`) contained no name, role, experience, or skills. The observed formatting problem was that the model had no instruction for missing data, so it either **invented placeholder details** or **dropped required fields entirely**, breaking the fixed `NAME / SKILLS / VERDICT` layout. In the labeled version this produced a malformed card; in the prose version it produced a vague sentence that still implied a candidate existed.
+
+**How I handled it:** I updated `SYSTEM_PROMPT_LABELED` to explicitly instruct the model to output `"Not provided"` for missing fields, `"- Not provided"` under `SKILLS`, and to state in `VERDICT` that the profile lacks sufficient information to evaluate. In `SYSTEM_PROMPT_PROSE`, I added an explicit rule that if the profile is incomplete or marked as unknown, the model must plainly state that the name, role, and skills were not provided and that there is insufficient information for a hiring evaluation — with no invented details.
