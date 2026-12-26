@@ -50,6 +50,14 @@
 I recommend **Format A (Labeled fields)** because it produces consistent, predictable, and concise output with exact field names (`PROFILE:`, `STRENGTHS:`, `WATCH OUT:`). Unlike the bullet list—which generated excessive, unrequested lines—or the one-line verdict—which omits structured details—labeled fields can be parsed reliably by ATS software and compared easily by the hiring committee.
 
 
+
 ## Prompt Template
 
-Unlike the static `USER_PROMPT` in `article.py` (which processed a single fixed input), `USER_PROMPT_TEMPLATE` uses the `{candidate_profile}` placeholder so Python can dynamically insert each candidate's data before sending the request. This matters because it lets you reuse the exact same prompt structure across multiple candidates automatically, ensuring consistent output every time.
+**Complete `USER_PROMPT_TEMPLATE` used in `profile.py`:**
+
+```text
+Here is the candidate profile to summarize:
+
+{candidate_profile}
+
+Write a summary following the format defined in your instructions.
