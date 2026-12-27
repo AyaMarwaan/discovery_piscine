@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Emails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">Sales Outreach</p>
+            <h1 class="publication-name">Prospect Emails</h1>
+            <p class="publication-tagline">Data-driven. Personal. Actually sent.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="emails-list">
+            <h2 class="section-title">Original version</h2>
+        <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Hello Sophie,</p>
+            <p>I see MediCare Solutions is handling patient information with Excel and paper records, which creates a heavy manual workload and no centralized data system.</p>
+            <p>With your Q3 audit approaching, having a more efficient way to manage patient data could ease the preparation process.</p>
+            <p>I’d love to learn more about the specific challenges you’re facing and explore how we might help streamline your operations.</p>
+            <p>Would you be available for a brief call next week to discuss this?</p>
+            <p>Best regards,</p>
+            <p>Sales Team</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Hi Marcus,</p>
+            <p>I noticed BuildRight is managing 12 active sites with WhatsApp groups and printed schedules, which can make real‑time visibility and incident reporting challenging.</p>
+            <p>Would you be open to a brief call to discuss how you’re currently handling site visibility and what improvements you’d like to see?</p>
+            <p>Looking forward to your thoughts.</p>
+            <p>Best regards,</p>
+            <p>Sales Team</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Hello,</p>
+            <p>I’m reaching out to learn more about your organization’s current tools and the main challenges you’re facing. Understanding your specific situation will help us see if there’s a fit for a conversation.</p>
+            <p>Could you share a brief overview of the systems you’re using and the primary problem you’d like to solve?</p>
+            <p>Looking forward to your reply.</p>
+            <p>Best regards,</p>
+            <p>Sales Team</p>
+        </div>
+            <h2 class="section-title">Updated version: handles outdated data</h2>
+        <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Hello Sophie,</p>
+            <p>I see MediCare Solutions relies on Excel and paper-based records, which can make managing patient data across your 120‑person team quite labor‑intensive.</p>
+            <p>With your Q3 audit approaching, a centralized system could help reduce the manual workload you’ve mentioned.</p>
+            <p>Would you have 15 minutes this week to discuss how you’re currently handling patient data and whether this is still a priority for you?</p>
+            <p>Looking forward to your thoughts,</p>
+            <p>Sales Team</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Hi Marcus,</p>
+            <p>I noticed BuildRight Construction is managing 12 active sites with around 340 employees and currently relies on WhatsApp groups and printed schedules. It seems real‑time visibility across sites and timely incident reporting might still be a challenge.</p>
+            <p>Would you be open to a brief call to discuss how you’re handling those issues today and whether anything has changed since your last evaluation?</p>
+            <p>Looking forward to hearing from you.</p>
+            <p>Best regards,</p>
+            <p>Sales Team</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Hello,</p>
+            <p>I’m reaching out to learn more about the tools you’re currently using and the main challenge you’re looking to address. Could you share a brief overview of your setup and what you’d like to improve?</p>
+            <p>Would you be open to a quick call next week to discuss this?</p>
+            <p>Best regards,</p>
+            <p>Sales Team</p>
+        </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 3x0 &mdash; Feed the Machine &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const list = document.querySelector(".emails-list");
+        if (list && list.children.length === 0) {
+            list.innerHTML = '<p class="empty-state">Run outreach.py to see outreach emails here.</p>';
+        }
+    </script>
+</body>
+</html>
